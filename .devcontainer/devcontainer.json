@@ -1,0 +1,9 @@
+{
+    "name": "SystemC Project",
+    "build": { "dockerfile": "Dockerfile" },
+    "customizations": {
+        "vscode": {
+            "extensions": ["ms-vscode.cpptools"]
+        }
+    }
+}
