@@ -1,0 +1,14 @@
+# فایل‌های کامپایل شده (Object files)
+*.o
+
+# فایل اجرایی نهایی (اگر اسمش چیز دیگری است اضافه کن)
+epc_project
+sim
+
+# فایل‌های خروجی موج (Waveform)
+*.vcd
+
+# فایل‌های سیستمی و موقت
+.DS_Store
+.vscode/
+.devcontainer/
