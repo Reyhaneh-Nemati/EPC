@@ -1,7 +1,11 @@
 #include <systemc.h>
 #include "Top.h"
+#include <ctime>    
+#include <cstdlib>  
 
 int sc_main(int argc, char* argv[]) {
+    std::srand(std::time(0)); 
+
     sc_clock clk("SystemClock", 10, SC_NS);
     sc_signal<bool> rst;
 
@@ -22,4 +26,4 @@ int sc_main(int argc, char* argv[]) {
     sc_close_vcd_trace_file(tf);
     delete top;
     return 0;
-}
+} 

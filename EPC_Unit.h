@@ -10,16 +10,20 @@ SC_MODULE(EPC_Unit) {
     sc_in<bool> start;
     sc_out<bool> done;
 
-    sc_in<int> active_dims;      
-    sc_in<int> operation_mode;   
-    sc_in<int> func_type;        
+    sc_in<int> active_dims;
+    sc_in<int> operation_mode;
+    sc_in<int> func_type;
+
+    sc_in<float> param_mu;     
+    sc_in<float> param_mutation; 
 
     sc_in<float> current_pos[MAX_DIMENSIONS];
-    sc_in<float> best_pos[MAX_DIMENSIONS]; 
-    sc_in<float> rand_val;                 
+    sc_in<float> best_pos[MAX_DIMENSIONS];
+    sc_in<float> rand_val; 
 
-    sc_out<float> result_val;                
-    sc_out<float> result_pos[MAX_DIMENSIONS]; 
+    sc_out<float> result_val;
+    sc_out<float> result_pos[MAX_DIMENSIONS];
+
     void process();
 
     SC_CTOR(EPC_Unit) {
