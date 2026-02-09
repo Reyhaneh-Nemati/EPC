@@ -14,8 +14,12 @@ void EPC_Unit::process() {
         int mode = operation_mode.read();
         int f_type = func_type.read();
         
-        float mu_val = param_mu.read();     
-        float m_val = param_mutation.read(); 
+        float mu_val = param_mu.read();
+        float m_val = param_mutation.read();
+        
+        float low = bound_low.read();
+        float high = bound_high.read();
+
         if (mode == OP_CALC_COST) {
             float sum = 0.0;
             if (f_type == FUNC_SPHERE) {
@@ -38,10 +42,8 @@ void EPC_Unit::process() {
             result_val.write(sum);
         }
         else if (mode == OP_UPDATE_POS) {
-            float rnd = rand_val.read(); 
-
+            float rnd = rand_val.read();
             float u_vec = (rnd * 2.0) - 1.0; 
-            
             float mutation_term = m_val * u_vec;
 
             for(int i = 0; i < dims; i += 2) {
@@ -68,8 +70,8 @@ void EPC_Unit::process() {
                     
                     float new_x = x_best - spiral_x + mutation_term;
 
-                    if(new_x > UPPER_BOUND) new_x = UPPER_BOUND;
-                    if(new_x < LOWER_BOUND) new_x = LOWER_BOUND;
+                    if(new_x > high) new_x = high;
+                    if(new_x < low)  new_x = low;
 
                     result_pos[i].write(new_x);
                     wait();
@@ -91,7 +93,6 @@ void EPC_Unit::process() {
                 wait(2);
 
                 float Q = std::exp(-mu_val * dist);
-                
                 float theta_new = theta_curr + Q * (theta_best - theta_curr);
 
                 float spiral_x = dist * std::cos(theta_new + SPIRAL_PARAM_B);
@@ -100,10 +101,10 @@ void EPC_Unit::process() {
                 float new_x = x_best - spiral_x + mutation_term;
                 float new_y = y_best - spiral_y + mutation_term;
 
-                if(new_x > UPPER_BOUND) new_x = UPPER_BOUND;
-                if(new_x < LOWER_BOUND) new_x = LOWER_BOUND;
-                if(new_y > UPPER_BOUND) new_y = UPPER_BOUND;
-                if(new_y < LOWER_BOUND) new_y = LOWER_BOUND;
+                if(new_x > high) new_x = high;
+                if(new_x < low)  new_x = low;
+                if(new_y > high) new_y = high;
+                if(new_y < low)  new_y = low;
 
                 result_pos[i].write(new_x);
                 result_pos[i+1].write(new_y);

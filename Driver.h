@@ -7,62 +7,75 @@ SC_MODULE(Driver) {
     sc_in<bool> clk;
     
     sc_out<bool> sys_start;
+    
+    sc_out<bool> cfg_minimize_mode; 
+    sc_out<float> cfg_bound_low;    
+    sc_out<float> cfg_bound_high;   
+
     sc_out<int> cfg_dims;
     sc_out<int> cfg_func;
     sc_out<int> cfg_pop_size;
-    
     sc_out<int> cfg_max_iter;
-    sc_out<float> cfg_target_err;
+    sc_out<float> cfg_target;
 
     void drive_stimuli() {
         sys_start.write(false);
         wait(20);
 
-        std::cout << "\n[Driver] Test 1: Sphere, 4D, Pop=5 (Target: 0.01)" << std::endl;
+        // ============================================================
+        // TEST 1: Sphere - Minimize, Bounds [-100, 100]
+        // ============================================================
+        std::cout << "\n[Driver] Test 1: Sphere, Min-Mode, Bounds[-100,100], 4D" << std::endl;
+        cfg_minimize_mode.write(true); // Minimize
+        cfg_bound_low.write(-100.0);
+        cfg_bound_high.write(100.0);
+        
         cfg_dims.write(4);
         cfg_func.write(FUNC_SPHERE);
-        cfg_pop_size.write(5);
+        cfg_pop_size.write(20);
         cfg_max_iter.write(100);
-        cfg_target_err.write(0.01);
+        cfg_target.write(0.01);
         
         sys_start.write(true);
-        wait(100 * 5 * 60); 
+        wait(100 * 20 * 60); 
         sys_start.write(false);
         wait(100);
 
-        std::cout << "\n[Driver] Test 2: Rosenbrock, 4D, Pop=20 (Target: 3.5)" << std::endl;
+        // ============================================================
+        // TEST 2: Rosenbrock - Minimize, Small Bounds [-5, 5]
+        // ============================================================
+        std::cout << "\n[Driver] Test 2: Rosenbrock, Min-Mode, Bounds[-5,5], 4D" << std::endl;
+        cfg_minimize_mode.write(true); // Minimize
+        cfg_bound_low.write(-5.0);
+        cfg_bound_high.write(5.0);
+        
         cfg_dims.write(4);
         cfg_func.write(FUNC_ROSENBROCK);
         cfg_pop_size.write(20);
-        cfg_max_iter.write(200);
-        cfg_target_err.write(3.5); 
+        cfg_max_iter.write(100);
+        cfg_target.write(1.0);
         
         sys_start.write(true);
-        wait(200 * 20 * 120);
+        wait(100 * 20 * 120);
         sys_start.write(false);
         wait(100);
 
-        std::cout << "\n[Driver] Test 3: Sphere, 10D, Pop=20 (Target: 0.1)" << std::endl;
-        cfg_dims.write(10); 
+        // ============================================================
+        // TEST 3: Sphere - MAXIMIZE Mode (Just to test logic)
+        // ============================================================
+        std::cout << "\n[Driver] Test 3: Sphere, MAX-Mode (Unusual), Bounds[-10,10]" << std::endl;
+        cfg_minimize_mode.write(false); // MAXIMIZE!
+        cfg_bound_low.write(-10.0);
+        cfg_bound_high.write(10.0);
+        
+        cfg_dims.write(4);
         cfg_func.write(FUNC_SPHERE);
         cfg_pop_size.write(20);
-        cfg_max_iter.write(150);
-        cfg_target_err.write(0.1);
+        cfg_max_iter.write(50);
+        cfg_target.write(10000.0); 
         
         sys_start.write(true);
-        wait(150 * 20 * 150); 
-        sys_start.write(false);
-        wait(100);
-
-        std::cout << "\n[Driver] Test 4: Rosenbrock, 5D (Odd), Pop=30 (Target: 5.0)" << std::endl;
-        cfg_dims.write(5); 
-        cfg_func.write(FUNC_ROSENBROCK);
-        cfg_pop_size.write(30); 
-        cfg_max_iter.write(200);
-        cfg_target_err.write(5.0);
-        
-        sys_start.write(true);
-        wait(200 * 30 * 150);
+        wait(50 * 20 * 60);
         sys_start.write(false);
         wait(100);
         

@@ -12,6 +12,11 @@ SC_MODULE(Top) {
     sc_in<bool> rst;
 
     sc_signal<bool> sig_sys_start;
+    
+    sc_signal<bool> sig_cfg_min_mode;
+    sc_signal<float> sig_cfg_lb;
+    sc_signal<float> sig_cfg_ub;
+
     sc_signal<int> sig_cfg_dims;
     sc_signal<int> sig_cfg_func;
     sc_signal<int> sig_cfg_pop;
@@ -27,6 +32,9 @@ SC_MODULE(Top) {
 
     sc_signal<float> sig_param_mu;
     sc_signal<float> sig_param_mut;
+    
+    sc_signal<float> sig_hw_bound_low;
+    sc_signal<float> sig_hw_bound_high;
 
     sc_signal<float> sig_hw_cur[MAX_DIMENSIONS];
     sc_signal<float> sig_hw_bst[MAX_DIMENSIONS];
@@ -46,14 +54,24 @@ SC_MODULE(Top) {
 
         driver->clk(clk);
         driver->sys_start(sig_sys_start);
+        
+        driver->cfg_minimize_mode(sig_cfg_min_mode); 
+        driver->cfg_bound_low(sig_cfg_lb);           
+        driver->cfg_bound_high(sig_cfg_ub);          
+
         driver->cfg_dims(sig_cfg_dims);
         driver->cfg_func(sig_cfg_func);
         driver->cfg_pop_size(sig_cfg_pop);
         driver->cfg_max_iter(sig_cfg_max_iter);
-        driver->cfg_target_err(sig_cfg_target);
+        driver->cfg_target(sig_cfg_target);
 
         cpu->clk(clk); cpu->rst(rst);
         cpu->sys_start(sig_sys_start);
+        
+        cpu->cfg_minimize_mode(sig_cfg_min_mode); 
+        cpu->cfg_bound_low(sig_cfg_lb);          
+        cpu->cfg_bound_high(sig_cfg_ub);          
+
         cpu->cfg_dims(sig_cfg_dims);
         cpu->cfg_func(sig_cfg_func);
         cpu->cfg_pop_size(sig_cfg_pop);
@@ -69,6 +87,9 @@ SC_MODULE(Top) {
         
         cpu->hw_param_mu(sig_param_mu);
         cpu->hw_param_mut(sig_param_mut);
+        
+        cpu->hw_bound_low(sig_hw_bound_low);  
+        cpu->hw_bound_high(sig_hw_bound_high); 
 
         cpu->hw_res_val(sig_hw_res_val);
         cpu->monitor_best_cost(sig_mon_cost);
@@ -81,8 +102,12 @@ SC_MODULE(Top) {
         hw->operation_mode(sig_hw_mode);
         hw->func_type(sig_hw_func_type);
         hw->rand_val(sig_hw_rand);
+        
         hw->param_mu(sig_param_mu);
         hw->param_mutation(sig_param_mut);
+        
+        hw->bound_low(sig_hw_bound_low);   
+        hw->bound_high(sig_hw_bound_high); 
         
         hw->result_val(sig_hw_res_val);
 

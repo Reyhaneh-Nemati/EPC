@@ -9,11 +9,10 @@ Penguin::Penguin() {
     }
 }
 
-void Penguin::initialize_random(int dims) {
+void Penguin::initialize_random(int dims, float low, float high) {
     for (int i = 0; i < dims; i++) {
         float r = static_cast<float>(rand()) / static_cast<float>(RAND_MAX);
-        
-        position[i] = LOWER_BOUND + r * (UPPER_BOUND - LOWER_BOUND);
+        position[i] = low + r * (high - low);
     }
     cost = 0.0; 
 }

@@ -11,7 +11,6 @@ SC_MODULE(Monitor) {
     sc_in<float> best_cost;
     sc_in<bool> iter_done;
 
-    // ورودی‌های جدید
     sc_in<float> current_mu;
     sc_in<float> current_mut;
 

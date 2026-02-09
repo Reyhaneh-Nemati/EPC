@@ -10,7 +10,7 @@ public:
 
     Penguin();
 
-    void initialize_random(int dims);
+    void initialize_random(int dims, float low, float high);
 };
 
-#endif
+#endif 

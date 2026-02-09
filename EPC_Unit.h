@@ -6,7 +6,6 @@
 SC_MODULE(EPC_Unit) {
     sc_in<bool> clk;
     sc_in<bool> rst;
-
     sc_in<bool> start;
     sc_out<bool> done;
 
@@ -14,8 +13,11 @@ SC_MODULE(EPC_Unit) {
     sc_in<int> operation_mode;
     sc_in<int> func_type;
 
-    sc_in<float> param_mu;     
-    sc_in<float> param_mutation; 
+    sc_in<float> param_mu;
+    sc_in<float> param_mutation;
+
+    sc_in<float> bound_low;
+    sc_in<float> bound_high;
 
     sc_in<float> current_pos[MAX_DIMENSIONS];
     sc_in<float> best_pos[MAX_DIMENSIONS];
@@ -31,5 +33,4 @@ SC_MODULE(EPC_Unit) {
         reset_signal_is(rst, true);
     }
 };
-
-#endif 
+#endif
