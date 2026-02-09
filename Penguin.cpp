@@ -1,35 +1,19 @@
-// ==========================================
-// File: Penguin.cpp
-// Description: Implementation of Penguin class methods
-// ==========================================
-
 #include "Penguin.h"
+#include <cstdlib> 
+#include <iostream>
 
-// سازنده: مقادیر را صفر می‌کند
 Penguin::Penguin() {
     cost = 0.0;
-    for (int i = 0; i < DIMENSIONS; i++) {
+    for (int i = 0; i < MAX_DIMENSIONS; i++) {
         position[i] = 0.0;
     }
 }
 
-void Penguin::initialize_random() {
-    for (int i = 0; i < DIMENSIONS; i++) {
-        // تولید عدد تصادفی بین 0 و 1
+void Penguin::initialize_random(int dims) {
+    for (int i = 0; i < dims; i++) {
         float r = static_cast<float>(rand()) / static_cast<float>(RAND_MAX);
         
-        // فرمول: LB + r * (UB - LB)
         position[i] = LOWER_BOUND + r * (UPPER_BOUND - LOWER_BOUND);
     }
-    // مقدار Cost هنوز نامشخص است (باید توسط سخت‌افزار محاسبه شود)
     cost = 0.0; 
-}
-
-// چاپ وضعیت پنگوئن در خروجی استاندارد
-void Penguin::print_status(int id) {
-    std::cout << "Penguin [" << id << "]: Cost = " << cost << " | Pos = [ ";
-    for (int i = 0; i < DIMENSIONS; i++) {
-        std::cout << position[i] << " ";
-    }
-    std::cout << "]" << std::endl;
 }

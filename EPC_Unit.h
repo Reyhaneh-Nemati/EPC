@@ -1,41 +1,31 @@
-// ==========================================
-// File: EPC_Unit.h
-// Description: Hardware Accelerator Declaration
-// Responsible for calculating Fitness (Sphere Function)
-// ==========================================
-
 #ifndef EPC_UNIT_H
 #define EPC_UNIT_H
 
 #include "definitions.h"
 
 SC_MODULE(EPC_Unit) {
-    // --- Ports (سیم‌های ارتباطی) ---
-    sc_in<bool> clk;             // ورودی کلاک
-    sc_in<bool> rst;             // ورودی ریست
-    sc_in<bool> start;           // سیگنال شروع عملیات از سمت نرم‌افزار
-    
-    // ورودی: بردار موقعیت پنگوئن (آرایه‌ای از پورت‌ها)
-    sc_in<float> position_in[DIMENSIONS]; 
-    
-    // خروجی‌ها
-    sc_out<bool> done;           // سیگنال پایان عملیات به نرم‌افزار
-    sc_out<float> cost_out;      // مقدار تابع هدف محاسبه شده
+    sc_in<bool> clk;
+    sc_in<bool> rst;
 
-    // --- Internal Variables ---
-    // متغیرهای داخلی مورد نیاز برای محاسبه
+    sc_in<bool> start;
+    sc_out<bool> done;
 
-    // --- Process Declaration ---
-    void compute_process();      // متد اصلی پردازش
+    sc_in<int> active_dims;      
+    sc_in<int> operation_mode;   
+    sc_in<int> func_type;        
 
-    // --- Constructor ---
+    sc_in<float> current_pos[MAX_DIMENSIONS];
+    sc_in<float> best_pos[MAX_DIMENSIONS]; 
+    sc_in<float> rand_val;                 
+
+    sc_out<float> result_val;                
+    sc_out<float> result_pos[MAX_DIMENSIONS]; 
+    void process();
+
     SC_CTOR(EPC_Unit) {
-        // این پردازش حساس به لبه مثبت کلاک است (مدار سنکرون)
-        SC_CTHREAD(compute_process, clk.pos());
-        
-        // ریست کردن مدار در صورت فعال شدن سیگنال rst
-        reset_signal_is(rst, true); // Active high reset
+        SC_CTHREAD(process, clk.pos());
+        reset_signal_is(rst, true);
     }
 };
 
-#endif // EPC_UNIT_H
+#endif 
