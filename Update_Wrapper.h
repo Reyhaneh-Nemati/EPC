@@ -7,13 +7,11 @@ SC_MODULE(Update_Wrapper) {
     sc_in<bool> clk;
     sc_in<bool> rst;
 
-    // Outer Handshakes (Connected to Stage 2 and Stage 4)
     sc_in<bool>  in_valid;
     sc_out<bool> out_ready;
     sc_out<bool> out_valid;
     sc_in<bool>  in_ready;
 
-    // Global Inputs
     sc_in<float> in_Q;
     sc_in<float> in_cur[MAX_DIMENSIONS];
     sc_in<float> in_bst[MAX_DIMENSIONS];
@@ -22,13 +20,10 @@ SC_MODULE(Update_Wrapper) {
     sc_in<float> low, high;
     sc_in<int>   dims;
 
-    // Global Output
     sc_out<float> out_pos[MAX_DIMENSIONS];
 
-    // Internal Units
     Update_Unit* units[NUM_UPDATE_UNITS];
 
-    // Internal Signals for sub-units
     sc_signal<bool>  u_in_valid;
     sc_signal<bool>  u_out_ready[NUM_UPDATE_UNITS];
     sc_signal<bool>  u_out_valid[NUM_UPDATE_UNITS];
@@ -49,13 +44,11 @@ SC_MODULE(Update_Wrapper) {
             units[i]->clk(clk);
             units[i]->rst(rst);
             
-            // Handshakes
             units[i]->in_valid(u_in_valid);
             units[i]->out_ready(u_out_ready[i]);
             units[i]->out_valid(u_out_valid[i]);
             units[i]->in_ready(u_in_ready);
             
-            // Broadcast Data
             units[i]->in_Q(in_Q);
             units[i]->mutation_val(mutation_val);
             units[i]->rand_val(rand_val);
@@ -68,7 +61,6 @@ SC_MODULE(Update_Wrapper) {
                 units[i]->out_pos[j](u_out_pos[i][j]);
             }
 
-            // Slice Indices
             units[i]->start_dim(u_start[i]);
             units[i]->end_dim(u_end[i]);
         }

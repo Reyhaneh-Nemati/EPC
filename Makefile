@@ -17,7 +17,8 @@ SRCS = main.cpp \
        Distance_Unit.cpp \
        Fitness_Unit.cpp \
        Heat_Unit.cpp \
-       Update_Unit.cpp
+       Update_Unit.cpp \
+       Update_Wrapper.cpp
 
 OBJS = $(SRCS:.cpp=.o)
 

@@ -41,7 +41,7 @@ void CPU::main_control() {
 
         for(int iter=0; iter < m_iter; iter++) {
             
-            int stag_threshold = (f_type == FUNC_ROSENBROCK) ? 30 : 60;
+            int stag_threshold = (f_type == FUNC_ROSENBROCK) ? 25 : 80;
 
             if (stagnation_counter > stag_threshold) { 
                 

@@ -5,7 +5,7 @@
 #include "CPU.h"
 #include "Distance_Unit.h"
 #include "Heat_Unit.h"
-#include "Update_Wrapper.h" // Changed from Update_Unit.h
+#include "Update_Wrapper.h" 
 #include "Fitness_Unit.h"
 #include "Monitor.h"
 #include "Driver.h"
@@ -46,7 +46,7 @@ SC_MODULE(Top) {
     CPU               *cpu;
     Distance_Unit     *s1_dist;
     Heat_Unit         *s2_heat;
-    Update_Wrapper    *s3_update; // Updated to Update_Wrapper
+    Update_Wrapper    *s3_update; 
     Fitness_Unit      *s4_fitness;
     Monitor           *monitor;
     Driver            *driver;
@@ -57,7 +57,7 @@ SC_MODULE(Top) {
         driver     = new Driver("Driver_Module");
         s1_dist    = new Distance_Unit("S1_Distance");
         s2_heat    = new Heat_Unit("S2_Heat");
-        s3_update  = new Update_Wrapper("S3_Update_Wrapper"); // Instantiate the Wrapper
+        s3_update  = new Update_Wrapper("S3_Update_Wrapper"); 
         s4_fitness = new Fitness_Unit("S4_Fitness");
 
         driver->clk(clk);
@@ -140,7 +140,6 @@ SC_MODULE(Top) {
             s2_heat->pass_bst[i](sig_bst_23[i]);
         }
 
-        // Configuration for the Update Wrapper
         s3_update->clk(clk); 
         s3_update->in_valid(v23);  s3_update->out_ready(r23);
         s3_update->out_valid(v34); s3_update->in_ready(r34);
@@ -149,7 +148,7 @@ SC_MODULE(Top) {
         s3_update->rand_val(sig_hw_rand); 
         s3_update->low(sig_hw_low);   
         s3_update->high(sig_hw_high);
-        s3_update->dims(sig_hw_dims); // Wrapper will use this to split work
+        s3_update->dims(sig_hw_dims); 
         
         for(int i=0; i<MAX_DIMENSIONS; i++) {
             s3_update->in_cur[i](sig_pos_23[i]);

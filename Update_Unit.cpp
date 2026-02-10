@@ -4,7 +4,6 @@
 #include "definitions.h"
 
 void Update_Unit::process() {
-    // Initial State
     out_ready.write(true);
     out_valid.write(false);
     for(int i=0; i<MAX_DIMENSIONS; i++) out_pos[i].write(0.0);
@@ -26,9 +25,7 @@ void Update_Unit::process() {
             float l_bound = low.read();
             float h_bound = high.read();
 
-            // Process within the assigned slice
             for(int i = start; i < end; ) {
-                // If we have at least 2 dimensions left, do spiral pair
                 if (i + 1 < end) {
                     float xc = in_cur[i].read();   float yc = in_cur[i+1].read();
                     float xb = in_bst[i].read();   float yb = in_bst[i+1].read();
@@ -51,10 +48,8 @@ void Update_Unit::process() {
                     i += 2;
                 } 
                 else {
-                    // Handle Odd Dimension (Single index left in slice)
                     float xc = in_cur[i].read();
                     float xb = in_bst[i].read();
-                    // Linear interpolation approach for single dimension
                     float nx = xc + Q * (xb - xc) + mutation_term;
                     out_pos[i].write(std::max(l_bound, std::min(h_bound, nx)));
                     i += 1;
@@ -62,7 +57,6 @@ void Update_Unit::process() {
             }
             
             out_valid.write(true);
-            // Wait for downstream to accept result
             while(!in_ready.read()) wait();
             out_valid.write(false);
             out_ready.write(true);
