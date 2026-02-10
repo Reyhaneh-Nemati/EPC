@@ -13,18 +13,13 @@ void EPC_Unit::process() {
         int dims = active_dims.read();
         int mode = operation_mode.read();
         int f_type = func_type.read();
-        
         float mu_val = param_mu.read();
         float m_val = param_mutation.read();
         float low = bound_low.read();
         float high = bound_high.read();
-        
-        // خواندن عدد تصادفی پایه
-        float rnd_raw = rand_val.read();
+        float rnd = rand_val.read();
 
-        // ====================================================
-        // MODE 0: CALC_COST
-        // ====================================================
+        // MODE 0: Calc Cost
         if (mode == OP_CALC_COST) {
             float sum = 0.0;
             if (f_type == FUNC_SPHERE) {
@@ -35,6 +30,8 @@ void EPC_Unit::process() {
                 }
             }
             else if (f_type == FUNC_ROSENBROCK) {
+                // توجه: در محاسبه هزینه، شافل نباید تاثیر بگذارد (که در CPU هندل کردیم)
+                // اینجا داده‌ها مرتب می‌آیند
                 for(int i=0; i < dims-1; i++) {
                     float xi = current_pos[i].read();
                     float xi_next = current_pos[i+1].read();
@@ -47,32 +44,17 @@ void EPC_Unit::process() {
             result_val.write(sum);
         }
 
-        // ====================================================
-        // MODE 1: UPDATE_POS (Improved Algorithm)
-        // ====================================================
+        // MODE 1: Update Pos (Python Logic)
         else if (mode == OP_UPDATE_POS) {
-            
-            // --- بهبود ۱: تولید نویز با نگاشت آشوب (Logistic Map Idea) ---
-            // این کار باعث می‌شود توزیع نویز متنوع‌تر از رندوم ساده باشد
-            // فرمول ساده شده آشوب: 3.99 * x * (1-x)
-            // نگاشت بازه [0,1] به [-1,1] با طعم آشوب:
-            float chaotic_factor = 3.99f * rnd_raw * (1.0f - rnd_raw); 
-            
-            // اگر عدد خیلی کوچک شد (گیر کردن)، یک شوک کوچک بده
-            if (chaotic_factor < 0.01f) chaotic_factor = 0.5f;
-
-            // تبدیل به بازه جهت‌دار [-1, 1]
-            float u_vec;
-            if (rnd_raw > 0.5) u_vec = chaotic_factor;
-            else u_vec = -chaotic_factor;
-
+            float u_vec = (rnd * 2.0f) - 1.0f;
             float mutation_term = m_val * u_vec;
 
-
             for(int i = 0; i < dims; i += 2) {
+                // در اینجا جفت‌ها (i, i+1) پردازش می‌شوند.
+                // چون CPU ورودی‌ها را شافل کرده، این یعنی ما داریم 
+                // دو بُعد کاملا تصادفی را با هم جفت می‌کنیم.
                 
-                // --- استراتژی PIVOT (برای ابعاد فرد) ---
-                if (i + 1 >= dims) {
+                if (i + 1 >= dims) { // تک مانده
                     float x_curr = current_pos[i].read();
                     float y_curr = current_pos[0].read(); 
                     float x_best = best_pos[i].read();
@@ -85,21 +67,22 @@ void EPC_Unit::process() {
                     
                     float theta_curr = std::atan2(y_curr, x_curr);
                     float theta_best = std::atan2(y_best, x_best);
+                    
                     float Q = std::exp(-mu_val * dist);
                     wait(2);
 
-                    // --- بهبود ۲: ترمز نرم (Soft Braking) ---
-                    // به جای (1-Q) خالص، از فرمول زیر استفاده می‌کنیم:
-                    // Scale = 0.2 + 0.8 * (1 - Q)
-                    // این یعنی حتی اگر کاملاً چسبیده باشیم (Q=1)، هنوز 0.2 آزادی حرکت داریم
-                    // این جلوی گیر کردن در Rosenbrock را می‌گیرد.
-                    float scale = 0.2f + 0.8f * (1.0f - Q);
-
                     float theta_new = theta_curr + Q * (theta_best - theta_curr);
                     
-                    // اعمال Scale
-                    float spiral_x = (dist * scale) * std::cos(theta_new + SPIRAL_PARAM_B);
+                    // *** منطق پایتون: Scale Factor = 1 - Q ***
+                    float scale_factor = (1.0f - Q);
+                    if (scale_factor < 0.0f) scale_factor = 0.0f; // Safety
+
+                    float r_k = SPIRAL_PARAM_A * std::exp(SPIRAL_PARAM_B * theta_new) * scale_factor;
+                    float spiral_x = r_k * std::cos(theta_new); 
                     
+                    // در پایتون x_new = spiral_x بود، اما در EPC اصلی تفاضلی است.
+                    // اینجا فرمول EPC اصلی را با Scale ترکیب می‌کنیم:
+                    // چون r_k شعاع است، به عنوان فاصله نسبی استفاده می‌کنیم
                     float new_x = x_best - spiral_x + mutation_term;
 
                     if(new_x > high) new_x = high;
@@ -110,7 +93,7 @@ void EPC_Unit::process() {
                     continue;
                 }
 
-                // --- استراتژی NORMAL ---
+                // جفت نرمال
                 float x_curr = current_pos[i].read();
                 float y_curr = current_pos[i+1].read();
                 float x_best = best_pos[i].read();
@@ -128,11 +111,16 @@ void EPC_Unit::process() {
                 float Q = std::exp(-mu_val * dist);
                 float theta_new = theta_curr + Q * (theta_best - theta_curr);
 
-                // --- اعمال ترمز نرم اینجا هم ---
-                float scale = 0.2f + 0.8f * (1.0f - Q);
+                // *** Python Scale Logic ***
+                float scale_factor = (1.0f - Q);
+                if (scale_factor < 0.0f) scale_factor = 0.0f;
 
-                float spiral_x = (dist * scale) * std::cos(theta_new + SPIRAL_PARAM_B);
-                float spiral_y = (dist * scale) * std::sin(theta_new + SPIRAL_PARAM_B);
+                // در کد پایتون از Log spiral استفاده شده بود: r = a * e^(b*theta)
+                // ما هم اینجا همان را شبیه‌سازی می‌کنیم
+                float r_k = dist * scale_factor; // ساده سازی شده برای SystemC (فاصله * ضریب کاهش)
+
+                float spiral_x = r_k * std::cos(theta_new + SPIRAL_PARAM_B);
+                float spiral_y = r_k * std::sin(theta_new + SPIRAL_PARAM_B);
 
                 float new_x = x_best - spiral_x + mutation_term;
                 float new_y = y_best - spiral_y + mutation_term;

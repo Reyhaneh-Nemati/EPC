@@ -6,10 +6,13 @@
 const int MAX_DIMENSIONS = 100;
 const int MAX_POPULATION = 50;
 
-const float SPIRAL_PARAM_B = 0.5;
+// مقادیر کد پایتون
+const float SPIRAL_PARAM_A = 1.0f;
+const float SPIRAL_PARAM_B = 0.5f;
 
-const float PARAMS_START = 0.05; 
-const float PARAMS_END = 0.018;   
+// مقادیر اولیه برای کاهش هندسی (Geometric Decay)
+const float PARAMS_START_MU = 0.05f;  // مثل پایتون کم شروع می‌کنیم
+const float PARAMS_START_MUT = 0.5f;  // جهش اولیه
 
 enum HW_Op_Mode {
     OP_CALC_COST = 0,
@@ -21,4 +24,4 @@ enum FunctionType {
     FUNC_ROSENBROCK = 1 
 };
 
-#endif 
+#endif
