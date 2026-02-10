@@ -4,18 +4,17 @@
 
 SC_MODULE(Distance_Unit) {
     sc_in<bool> clk, rst;
-    sc_in<bool> in_valid;    // From CPU
-    sc_out<bool> out_ready;  // To CPU
+    sc_in<bool> in_valid;    
+    sc_out<bool> out_ready; 
     
-    sc_out<bool> out_valid;  // To Stage 2
-    sc_in<bool> in_ready;    // From Stage 2
+    sc_out<bool> out_valid;  
+    sc_in<bool> in_ready;    
 
     sc_in<float> cur_pos[MAX_DIMENSIONS];
     sc_in<float> bst_pos[MAX_DIMENSIONS];
     sc_in<int> dims;
 
     sc_out<float> out_dist;
-    // We pass the positions through the pipeline because S3 needs them later
     sc_out<float> pass_cur[MAX_DIMENSIONS];
     sc_out<float> pass_bst[MAX_DIMENSIONS];
 

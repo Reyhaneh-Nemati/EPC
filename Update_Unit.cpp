@@ -1,17 +1,35 @@
 #include "Update_Unit.h"
 #include <cmath>
 #include <algorithm>
+#include "definitions.h"
 
 void Update_Unit::process() {
     out_ready.write(true);
     out_valid.write(false);
+    for(int i=0; i<MAX_DIMENSIONS; i++) out_pos[i].write(0.0);
     wait();
 
     while(true) {
+        if (rst.read()) {
+            out_ready.write(true);
+            out_valid.write(false);
+            wait();
+            continue;
+        }
+
         if (in_valid.read()) {
             out_ready.write(false);
+            
             float Q = in_Q.read();
-            float scale = 0.2f + 0.8f * (1.0f - Q);
+            float scale = 0.1f + 0.9f * (1.0f - Q);
+            
+            float m_val = mutation_val.read();
+            float rnd = rand_val.read();
+            
+            float range = high.read() - low.read(); 
+            float u_vec = (rnd * 2.0f) - 1.0f;      
+            float mutation_term = m_val * u_vec * range; 
+
             int d = dims.read();
 
             for(int i=0; i < d; i+=2) {
@@ -23,11 +41,13 @@ void Update_Unit::process() {
                 float tc = std::atan2(yc, xc); float tb = std::atan2(yb, xb);
                 
                 float t_new = tc + Q * (tb - tc);
-                float sx = (dist * scale) * std::cos(t_new + SPIRAL_PARAM_B);
-                float sy = (dist * scale) * std::sin(t_new + SPIRAL_PARAM_B);
+                
+                float r_k = (dist * scale); 
+                float sx = r_k * std::cos(t_new + SPIRAL_PARAM_B);
+                float sy = r_k * std::sin(t_new + SPIRAL_PARAM_B);
 
-                float nx = xb - sx + mutation_val.read();
-                float ny = yb - sy + mutation_val.read();
+                float nx = xb - sx + mutation_term; 
+                float ny = yb - sy + mutation_term; 
 
                 out_pos[i].write(std::max(low.read(), std::min(high.read(), nx)));
                 out_pos[i+1].write(std::max(low.read(), std::min(high.read(), ny)));
@@ -36,6 +56,7 @@ void Update_Unit::process() {
             out_valid.write(true);
             do { wait(); } while(!in_ready.read());
             out_valid.write(false);
+            
             out_ready.write(true);
         }
         wait();

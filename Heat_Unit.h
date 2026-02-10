@@ -11,7 +11,6 @@ SC_MODULE(Heat_Unit) {
     sc_in<float> mu;
     sc_out<float> out_Q;
 
-    // Forwarding positions from S1 to S3
     sc_in<float> in_cur[MAX_DIMENSIONS];  sc_out<float> pass_cur[MAX_DIMENSIONS];
     sc_in<float> in_bst[MAX_DIMENSIONS];  sc_out<float> pass_bst[MAX_DIMENSIONS];
 

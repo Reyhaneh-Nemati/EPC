@@ -1,22 +1,33 @@
 #ifndef UPDATE_UNIT_H
 #define UPDATE_UNIT_H
+
 #include "definitions.h"
 
 SC_MODULE(Update_Unit) {
-    sc_in<bool> clk, rst;
-    sc_in<bool> in_valid;   sc_out<bool> out_ready;
-    sc_out<bool> out_valid; sc_in<bool> in_ready;
+    sc_in<bool> clk;
+    sc_in<bool> rst;
+
+    sc_in<bool>  in_valid;
+    sc_out<bool> out_ready;
+    sc_out<bool> out_valid;
+    sc_in<bool>  in_ready;
 
     sc_in<float> in_Q;
     sc_in<float> in_cur[MAX_DIMENSIONS];
     sc_in<float> in_bst[MAX_DIMENSIONS];
-    sc_in<float> mutation_val;
+    
+    sc_in<float> mutation_val; 
+    sc_in<float> rand_val;     
     sc_in<float> low, high;
-    sc_in<int> dims;
+    sc_in<int>   dims;
 
     sc_out<float> out_pos[MAX_DIMENSIONS];
 
-    void process(); 
-    SC_CTOR(Update_Unit) { SC_CTHREAD(process, clk.pos()); reset_signal_is(rst, true); }
+    void process();
+
+    SC_CTOR(Update_Unit) {
+        SC_CTHREAD(process, clk.pos());
+        reset_signal_is(rst, true);
+    }
 };
 #endif
