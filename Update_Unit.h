@@ -12,18 +12,19 @@ SC_MODULE(Update_Unit) {
     sc_out<bool> out_valid;
     sc_in<bool>  in_ready;
 
-    sc_in<float> in_Q;
-    sc_in<float> in_cur[MAX_DIMENSIONS];
-    sc_in<float> in_bst[MAX_DIMENSIONS];
+    sc_in<double> in_Q;
+    sc_in<double> in_cur[MAX_DIMENSIONS];
+    sc_in<double> in_bst[MAX_DIMENSIONS];
     
-    sc_in<float> mutation_val; 
-    sc_in<float> rand_val;     
-    sc_in<float> low, high;
+    sc_in<double> mutation_val; 
+    sc_in<double> rand_val;     
+    sc_in<double> low, high;
+    sc_in<int> func_type;
     
     sc_in<int>   start_dim;
     sc_in<int>   end_dim;
 
-    sc_out<float> out_pos[MAX_DIMENSIONS];
+    sc_out<double> out_pos[MAX_DIMENSIONS];
 
     void process();
 

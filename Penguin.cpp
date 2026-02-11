@@ -9,9 +9,9 @@ Penguin::Penguin() {
     }
 }
 
-void Penguin::initialize_random(int dims, float low, float high) {
+void Penguin::initialize_random(int dims, double low, double high) {
     for (int i = 0; i < dims; i++) {
-        float r = static_cast<float>(rand()) / static_cast<float>(RAND_MAX);
+        double r = static_cast<double>(rand()) / static_cast<double>(RAND_MAX);
         position[i] = low + r * (high - low);
     }
     cost = 0.0; 

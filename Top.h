@@ -13,39 +13,35 @@
 SC_MODULE(Top) {
     sc_in<bool> clk;
 
-    // Signals
     sc_signal<bool> sig_master_rst;
     sc_signal<bool> sig_sys_start;
     sc_signal<bool> sig_sim_done;
-    sc_signal<float> sig_mon_cost;
+    sc_signal<double> sig_mon_cost;
     sc_signal<bool> sig_mon_done;
 
     sc_signal<bool>  sig_cfg_min_mode;
-    sc_signal<float> sig_cfg_low, sig_cfg_high, sig_cfg_target;
+    sc_signal<double> sig_cfg_low, sig_cfg_high, sig_cfg_target;
     sc_signal<int>   sig_cfg_dims, sig_cfg_func, sig_cfg_pop, sig_cfg_iter;
 
     sc_signal<int>   sig_hw_dims, sig_hw_func;
-    sc_signal<float> sig_hw_mu, sig_hw_mut, sig_hw_low, sig_hw_high, sig_hw_rand;
+    sc_signal<double> sig_hw_mu, sig_hw_mut, sig_hw_low, sig_hw_high, sig_hw_rand;
 
-    // Pipeline Handshakes
     sc_signal<bool> v01, r01;
     sc_signal<bool> v12, r12; 
     sc_signal<bool> v23, r23; 
     sc_signal<bool> v34, r34; 
     sc_signal<bool> v40, r40; 
 
-    // Data Signals
-    sc_signal<float> sig_dist_12; 
-    sc_signal<float> sig_q_23;    
-    sc_signal<float> sig_cost_40; 
+    sc_signal<double> sig_dist_12; 
+    sc_signal<double> sig_q_23;    
+    sc_signal<double> sig_cost_40; 
     
-    sc_signal<float> sig_pos_01[MAX_DIMENSIONS], sig_bst_01[MAX_DIMENSIONS];
-    sc_signal<float> sig_pos_12[MAX_DIMENSIONS], sig_bst_12[MAX_DIMENSIONS];
-    sc_signal<float> sig_pos_23[MAX_DIMENSIONS], sig_bst_23[MAX_DIMENSIONS];
-    sc_signal<float> sig_pos_34[MAX_DIMENSIONS];
-    sc_signal<float> sig_pos_40[MAX_DIMENSIONS];
+    sc_signal<double> sig_pos_01[MAX_DIMENSIONS], sig_bst_01[MAX_DIMENSIONS];
+    sc_signal<double> sig_pos_12[MAX_DIMENSIONS], sig_bst_12[MAX_DIMENSIONS];
+    sc_signal<double> sig_pos_23[MAX_DIMENSIONS], sig_bst_23[MAX_DIMENSIONS];
+    sc_signal<double> sig_pos_34[MAX_DIMENSIONS];
+    sc_signal<double> sig_pos_40[MAX_DIMENSIONS];
 
-    // Modules
     CPU               *cpu;
     Distance_Unit     *s1_dist;
     Heat_Unit         *s2_heat;
@@ -63,7 +59,6 @@ SC_MODULE(Top) {
         s3_update  = new Update_Wrapper("S3_Update_Wrapper"); 
         s4_fitness = new Fitness_Unit("S4_Fitness");
 
-        // --- DRIVER ---
         driver->clk(clk);
         driver->rst_out(sig_master_rst); 
         driver->sys_start(sig_sys_start);
@@ -77,28 +72,24 @@ SC_MODULE(Top) {
         driver->cfg_max_iter(sig_cfg_iter);
         driver->cfg_target(sig_cfg_target);
 
-        // --- MONITOR Wiring (UPDATED) ---
         monitor->clk(clk);
         monitor->sys_start(sig_sys_start);
         monitor->best_cost(sig_mon_cost);
         monitor->iter_done(sig_mon_done);
         monitor->current_mu(sig_hw_mu);    
         monitor->current_mut(sig_hw_mut);
-        // اتصالات جدید برای نمایش اطلاعات در هدر
         monitor->cfg_pop(sig_cfg_pop);
         monitor->cfg_dims(sig_cfg_dims);
         monitor->cfg_iter(sig_cfg_iter);
         monitor->cfg_func(sig_cfg_func);
         monitor->cfg_min_mode(sig_cfg_min_mode);
 
-        // --- RESET Connections ---
         cpu->rst(sig_master_rst); 
         s1_dist->rst(sig_master_rst);
         s2_heat->rst(sig_master_rst);
         s3_update->rst(sig_master_rst);
         s4_fitness->rst(sig_master_rst);
 
-        // --- CPU ---
         cpu->clk(clk); 
         cpu->sys_start(sig_sys_start);
         cpu->sim_done(sig_sim_done);
@@ -129,7 +120,6 @@ SC_MODULE(Top) {
         cpu->monitor_best_cost(sig_mon_cost); 
         cpu->monitor_iter_done(sig_mon_done);
 
-        // --- STAGE 1 ---
         s1_dist->clk(clk); 
         s1_dist->in_valid(v01);   s1_dist->out_ready(r01);
         s1_dist->out_valid(v12);  s1_dist->in_ready(r12);
@@ -142,7 +132,6 @@ SC_MODULE(Top) {
         }
         s1_dist->out_dist(sig_dist_12);
 
-        // --- STAGE 2 ---
         s2_heat->clk(clk); 
         s2_heat->in_valid(v12);   s2_heat->out_ready(r12);
         s2_heat->out_valid(v23);  s2_heat->in_ready(r23);
@@ -155,7 +144,6 @@ SC_MODULE(Top) {
             s2_heat->pass_bst[i](sig_bst_23[i]);
         }
 
-        // --- STAGE 3 (Wrapper) ---
         s3_update->clk(clk); 
         s3_update->in_valid(v23);  s3_update->out_ready(r23);
         s3_update->out_valid(v34); s3_update->in_ready(r34);
@@ -165,6 +153,7 @@ SC_MODULE(Top) {
         s3_update->low(sig_hw_low);   
         s3_update->high(sig_hw_high);
         s3_update->dims(sig_hw_dims); 
+        s3_update->func_type(sig_hw_func);
         
         for(int i=0; i<MAX_DIMENSIONS; i++) {
             s3_update->in_cur[i](sig_pos_23[i]);
@@ -172,7 +161,6 @@ SC_MODULE(Top) {
             s3_update->out_pos[i](sig_pos_34[i]);
         }
 
-        // --- STAGE 4 ---
         s4_fitness->clk(clk); 
         s4_fitness->in_valid(v34);  s4_fitness->out_ready(r34);
         s4_fitness->out_valid(v40); s4_fitness->in_ready(r40);

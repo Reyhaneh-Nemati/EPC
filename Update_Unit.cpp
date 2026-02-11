@@ -13,44 +13,44 @@ void Update_Unit::process() {
         if (in_valid.read()) {
             out_ready.write(false);
             
-            float Q = in_Q.read();
-            float scale = 0.1f + 0.9f * (1.0f - Q);
-            float m_val = mutation_val.read();
-            float rnd = rand_val.read();
-            float range = high.read() - low.read(); 
-            float mutation_term = m_val * ((rnd * 2.0f) - 1.0f) * range; 
+            double Q = in_Q.read();
+            double scale = 0.1 + 0.9 * (1.0 - Q);
+            double m_val = mutation_val.read();
+            double rnd = rand_val.read();
+            double range = high.read() - low.read(); 
+            double mutation_term = m_val * ((rnd * 2.0) - 1.0) * range; 
 
             int start = start_dim.read();
             int end = end_dim.read();
-            float l_bound = low.read();
-            float h_bound = high.read();
+            double l_bound = low.read();
+            double h_bound = high.read();
 
             for(int i = start; i < end; ) {
                 if (i + 1 < end) {
-                    float xc = in_cur[i].read();   float yc = in_cur[i+1].read();
-                    float xb = in_bst[i].read();   float yb = in_bst[i+1].read();
+                    double xc = in_cur[i].read();   double yc = in_cur[i+1].read();
+                    double xb = in_bst[i].read();   double yb = in_bst[i+1].read();
                     
-                    float dx = xb - xc; float dy = yb - yc;
-                    float dist = std::sqrt(dx*dx + dy*dy);
-                    float tc = std::atan2(yc, xc); float tb = std::atan2(yb, xb);
+                    double dx = xb - xc; double dy = yb - yc;
+                    double dist = std::sqrt(dx*dx + dy*dy);
+                    double tc = std::atan2(yc, xc); double tb = std::atan2(yb, xb);
                     
-                    float t_new = tc + Q * (tb - tc);
-                    float r_k = (dist * scale); 
+                    double t_new = tc + Q * (tb - tc);
+                    double r_k = (dist * scale); 
                     
-                    float sx = r_k * std::cos(t_new + SPIRAL_PARAM_B);
-                    float sy = r_k * std::sin(t_new + SPIRAL_PARAM_B);
+                    double sx = r_k * std::cos(t_new + SPIRAL_PARAM_B);
+                    double sy = r_k * std::sin(t_new + SPIRAL_PARAM_B);
 
-                    float nx = xb - sx + mutation_term; 
-                    float ny = yb - sy + mutation_term; 
+                    double nx = xb - sx + mutation_term; 
+                    double ny = yb - sy + mutation_term; 
 
                     out_pos[i].write(std::max(l_bound, std::min(h_bound, nx)));
                     out_pos[i+1].write(std::max(l_bound, std::min(h_bound, ny)));
                     i += 2;
                 } 
                 else {
-                    float xc = in_cur[i].read();
-                    float xb = in_bst[i].read();
-                    float nx = xc + Q * (xb - xc) + mutation_term;
+                    double xc = in_cur[i].read();
+                    double xb = in_bst[i].read();
+                    double nx = xc + Q * (xb - xc) + mutation_term;
                     out_pos[i].write(std::max(l_bound, std::min(h_bound, nx)));
                     i += 1;
                 }

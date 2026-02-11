@@ -9,7 +9,7 @@ void Heat_Unit::process() {
     while(true) {
         if (in_valid.read()) {
             out_ready.write(false);
-            float Q = std::exp(-mu.read() * in_dist.read());
+            double Q = std::exp(-mu.read() * in_dist.read());
             out_Q.write(Q);
 
             for(int i=0; i<MAX_DIMENSIONS; i++) {

@@ -10,13 +10,13 @@ SC_MODULE(Distance_Unit) {
     sc_out<bool> out_valid;  
     sc_in<bool> in_ready;    
 
-    sc_in<float> cur_pos[MAX_DIMENSIONS];
-    sc_in<float> bst_pos[MAX_DIMENSIONS];
+    sc_in<double> cur_pos[MAX_DIMENSIONS];
+    sc_in<double> bst_pos[MAX_DIMENSIONS];
     sc_in<int> dims;
 
-    sc_out<float> out_dist;
-    sc_out<float> pass_cur[MAX_DIMENSIONS];
-    sc_out<float> pass_bst[MAX_DIMENSIONS];
+    sc_out<double> out_dist;
+    sc_out<double> pass_cur[MAX_DIMENSIONS];
+    sc_out<double> pass_bst[MAX_DIMENSIONS];
 
     void process();
 

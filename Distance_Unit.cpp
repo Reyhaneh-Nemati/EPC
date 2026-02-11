@@ -9,11 +9,11 @@ void Distance_Unit::process() {
     while(true) {
         if (in_valid.read()) {
             out_ready.write(false); 
-            float sum = 0;
+            double sum = 0;
             int d = dims.read();
             
             for(int i=0; i<d; i++) {
-                float diff = bst_pos[i].read() - cur_pos[i].read();
+                double diff = bst_pos[i].read() - cur_pos[i].read();
                 sum += diff * diff;
                 pass_cur[i].write(cur_pos[i].read()); 
                 pass_bst[i].write(bst_pos[i].read());

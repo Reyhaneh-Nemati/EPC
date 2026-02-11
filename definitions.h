@@ -7,11 +7,11 @@ const int MAX_DIMENSIONS = 100;
 const int MAX_POPULATION = 50;
 const int NUM_UPDATE_UNITS = 4; 
 
-const float SPIRAL_PARAM_A = 1.0f;
-const float SPIRAL_PARAM_B = 0.5f;
+const double SPIRAL_PARAM_A = 1.0;
+const double SPIRAL_PARAM_B = 0.5;
 
-const float PARAMS_START_MU = 0.05f; 
-const float PARAMS_START_MUT = 0.5f; 
+const double PARAMS_START_MU = 0.05; 
+const double PARAMS_START_MUT = 0.5; 
 
 enum FunctionType {
 FUNC_SPHERE = 0,

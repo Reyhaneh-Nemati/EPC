@@ -19,24 +19,24 @@ void Fitness_Unit::process() {
         if (in_valid.read()) {
             out_ready.write(false); 
             
-            float sum = 0.0f;
+            double sum = 0.0f;
             int d = dims.read();
             int type = f_type.read(); 
 
             if (type == FUNC_SPHERE) {
                 for(int i=0; i<d; i++) {
-                    float val = in_pos[i].read();
+                    double val = in_pos[i].read();
                     sum += val * val;
                     pass_pos[i].write(val);
                 }
             } 
             else if (type == FUNC_ROSENBROCK) {
                 for(int i=0; i < d-1; i++) {
-                    float xi = in_pos[i].read();
-                    float xi1 = in_pos[i+1].read();
+                    double xi = in_pos[i].read();
+                    double xi1 = in_pos[i+1].read();
                     
-                    float term1 = 100.0f * std::pow(xi1 - xi*xi, 2);
-                    float term2 = std::pow(xi - 1.0f, 2);
+                    double term1 = 100.0f * std::pow(xi1 - xi*xi, 2);
+                    double term2 = std::pow(xi - 1.0f, 2);
                     
                     sum += term1 + term2;
                     

@@ -11,16 +11,18 @@ SC_MODULE(Update_Wrapper) {
     sc_out<bool> out_ready;
     sc_out<bool> out_valid;
     sc_in<bool>  in_ready;
+    
+    sc_in<int> func_type;
 
-    sc_in<float> in_Q;
-    sc_in<float> in_cur[MAX_DIMENSIONS];
-    sc_in<float> in_bst[MAX_DIMENSIONS];
-    sc_in<float> mutation_val; 
-    sc_in<float> rand_val;     
-    sc_in<float> low, high;
+    sc_in<double> in_Q;
+    sc_in<double> in_cur[MAX_DIMENSIONS];
+    sc_in<double> in_bst[MAX_DIMENSIONS];
+    sc_in<double> mutation_val; 
+    sc_in<double> rand_val;     
+    sc_in<double> low, high;
     sc_in<int>   dims;
 
-    sc_out<float> out_pos[MAX_DIMENSIONS];
+    sc_out<double> out_pos[MAX_DIMENSIONS];
 
     Update_Unit* units[NUM_UPDATE_UNITS];
 
@@ -31,7 +33,7 @@ SC_MODULE(Update_Wrapper) {
 
     sc_signal<int>   u_start[NUM_UPDATE_UNITS];
     sc_signal<int>   u_end[NUM_UPDATE_UNITS];
-    sc_signal<float> u_out_pos[NUM_UPDATE_UNITS][MAX_DIMENSIONS];
+    sc_signal<double> u_out_pos[NUM_UPDATE_UNITS][MAX_DIMENSIONS];
 
     void monitor_logic();
 
@@ -49,6 +51,8 @@ SC_MODULE(Update_Wrapper) {
             units[i]->out_valid(u_out_valid[i]);
             units[i]->in_ready(u_in_ready);
             
+            units[i]->func_type(func_type); 
+
             units[i]->in_Q(in_Q);
             units[i]->mutation_val(mutation_val);
             units[i]->rand_val(rand_val);

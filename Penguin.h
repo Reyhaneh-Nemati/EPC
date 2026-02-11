@@ -5,12 +5,12 @@
 
 class Penguin {
 public:
-    float position[MAX_DIMENSIONS];
-    float cost;
+    double position[MAX_DIMENSIONS];
+    double cost;
 
     Penguin();
 
-    void initialize_random(int dims, float low, float high);
+    void initialize_random(int dims, double low, double high);
 };
 
 #endif 
