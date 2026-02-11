@@ -5,7 +5,7 @@ def run_test_suite():
     print("Starting EPC Software Simulation (Matching Hardware Logic)")
     print("="*60)
     
-    # High Dimension Sphere Test - Increased iterations and population for convergence
+    # Sphere Test 
     sphere_cfg = {
         'pop_size': 50,
         'dimensions': 50,

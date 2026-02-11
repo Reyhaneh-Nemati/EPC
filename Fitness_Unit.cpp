@@ -23,6 +23,8 @@ void Fitness_Unit::process() {
             int d = dims.read();
             int type = f_type.read(); 
 
+            //std::cout << "[HW_Fitness] Calculating Type: " << type << " for Dims: " << d << std::endl;
+
             if (type == FUNC_SPHERE) {
                 for(int i=0; i<d; i++) {
                     double val = in_pos[i].read();
@@ -44,6 +46,7 @@ void Fitness_Unit::process() {
                 }
                 pass_pos[d-1].write(in_pos[d-1].read());
             }
+            //std::cout << "[HW_Fitness] Resulting Cost: " << sum << std::endl;
 
             out_cost.write(sum);
             

@@ -31,7 +31,14 @@ void CPU::main_control() {
         dimension_indices.resize(d_count);
         for(int i=0; i<d_count; i++) dimension_indices[i] = i;
 
-        for(int i=0; i < p_size; i++) population[i].initialize_random(d_count, b_low, b_high);
+        for(int i=0; i < p_size; i++) {population[i].initialize_random(d_count, b_low, b_high);
+        /*
+            printf("  P[%2d]: ", i);
+            for(int d=0; d < d_count; d++) {
+                printf("%8.2f ", population[i].position[d]);
+            }
+            printf("\n");*/
+        }
 
         if (minimize) global_best.cost = 1.0e20; else global_best.cost = -1.0e20;
 
@@ -41,6 +48,8 @@ void CPU::main_control() {
         int stagnation_counter = 0;
 
         for(int iter=0; iter < m_iter; iter++) {
+            //std::cout << "[CPU] Starting Iteration: " << iter << std::endl;
+
             hw_param_mu.write(current_mu);
             hw_param_mut.write(current_mut);
 
@@ -109,12 +118,14 @@ void CPU::producer_logic() {
                 while(!hw_in_ready.read()) wait(); 
                 int shuffled_idx = dimension_indices[d]; 
                 hw_current_pos[d].write(population[i].position[shuffled_idx]);
+
                 hw_best_pos[d].write(global_best.position[shuffled_idx]);
             }
             hw_rand.write((double)rand() / (double)RAND_MAX);
             hw_out_valid.write(true);
             do { wait(); } while(!hw_in_ready.read());
             hw_out_valid.write(false);
+            
         }
     }
 }
