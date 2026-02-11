@@ -56,23 +56,23 @@ SC_MODULE(Driver) {
         // ============================================================
         // TEST 2: High Dimensionality (Sphere 20D)
         // ============================================================
-        // std::cout << "\n========================================" << std::endl;
-        // std::cout << "[Driver] TEST 2: Sphere 20D (High Dimensions)" << std::endl;
-        // std::cout << "   Dims: 20 | Pop: 40 | Bounds: [-50, 50]" << std::endl;
-        // cfg_minimize_mode.write(true);
-        // cfg_bound_low.write(-50.0); cfg_bound_high.write(50.0);
-        // cfg_dims.write(20); 
-        // cfg_func.write(FUNC_SPHERE); 
-        // cfg_pop_size.write(40); 
-        // cfg_max_iter.write(15000); 
-        // cfg_target.write(1.0e-50); 
+        std::cout << "\n========================================" << std::endl;
+        std::cout << "[Driver] TEST 2: Sphere 20D (High Dimensions)" << std::endl;
+        std::cout << "   Dims: 20 | Pop: 40 | Bounds: [-50, 50]" << std::endl;
+        cfg_minimize_mode.write(true);
+        cfg_bound_low.write(-50.0); cfg_bound_high.write(50.0);
+        cfg_dims.write(20); 
+        cfg_func.write(FUNC_SPHERE); 
+        cfg_pop_size.write(40); 
+        cfg_max_iter.write(15000); 
+        cfg_target.write(1.0e-50); 
         
-        // sys_start.write(true);
-        // do { wait(); } while(!done.read());
-        // sys_start.write(false);
-        // std::cout << "[Driver] Test 2 Finished." << std::endl;
+        sys_start.write(true);
+        do { wait(); } while(!done.read());
+        sys_start.write(false);
+        std::cout << "[Driver] Test 2 Finished." << std::endl;
 
-        // perform_reset();
+        perform_reset();
 
         // ============================================================
         // TEST 3: The Classic Valley (Rosenbrock 2D)
@@ -121,7 +121,7 @@ SC_MODULE(Driver) {
         // TEST 5: Sphere Maximization (The "Run Away" Test)
         // ============================================================
         
-        std::cout << "\n========================================" << std::endl;
+        /*std::cout << "\n========================================" << std::endl;
         std::cout << "[Driver] TEST 5: Sphere MAXIMIZATION Mode" << std::endl;
         std::cout << "   Dims: 5 | Pop: 50 | Bounds: [-10, 10]" << std::endl;
         //std::cout << "   Target: > 495.0 (Theoretical Max: 500.0)" << std::endl;
@@ -141,7 +141,7 @@ SC_MODULE(Driver) {
         sys_start.write(false);
         
         std::cout << "[Driver] Test 5 Finished." << std::endl;
-        perform_reset();
+        perform_reset();*/
 
         // ============================================================
         // TEST 10: Rosenbrock MAXIMIZATION (Climbing the Walls)

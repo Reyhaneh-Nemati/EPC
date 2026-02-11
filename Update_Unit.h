@@ -2,6 +2,7 @@
 #define UPDATE_UNIT_H
 
 #include "definitions.h"
+#include <cmath>
 
 SC_MODULE(Update_Unit) {
     sc_in<bool> clk;
@@ -25,6 +26,16 @@ SC_MODULE(Update_Unit) {
     sc_in<int>   end_dim;
 
     sc_out<double> out_pos[MAX_DIMENSIONS];
+
+    // Helper to map any angle (radians) to a LUT index [0, TRIG_LUT_SIZE-1]
+    inline int get_trig_index(double angle) {
+        // Normalize angle to [0, 2*PI]
+        double wrapped = fmod(angle, 2.0 * M_PI);
+        if (wrapped < 0) wrapped += 2.0 * M_PI;
+        
+        // Scale to LUT size
+        return (int)((wrapped / (2.0 * M_PI)) * (TRIG_LUT_SIZE - 1));
+    }
 
     void process();
 

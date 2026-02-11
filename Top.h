@@ -59,6 +59,7 @@ SC_MODULE(Top) {
         s3_update  = new Update_Wrapper("S3_Update_Wrapper"); 
         s4_fitness = new Fitness_Unit("S4_Fitness");
 
+        // Driver Connections
         driver->clk(clk);
         driver->rst_out(sig_master_rst); 
         driver->sys_start(sig_sys_start);
@@ -72,6 +73,7 @@ SC_MODULE(Top) {
         driver->cfg_max_iter(sig_cfg_iter);
         driver->cfg_target(sig_cfg_target);
 
+        // Monitor Connections
         monitor->clk(clk);
         monitor->sys_start(sig_sys_start);
         monitor->best_cost(sig_mon_cost);
@@ -84,20 +86,19 @@ SC_MODULE(Top) {
         monitor->cfg_func(sig_cfg_func);
         monitor->cfg_min_mode(sig_cfg_min_mode);
 
+        // CPU Reset and Clock
         cpu->rst(sig_master_rst); 
-        s1_dist->rst(sig_master_rst);
-        s2_heat->rst(sig_master_rst);
-        s3_update->rst(sig_master_rst);
-        s4_fitness->rst(sig_master_rst);
-
         cpu->clk(clk); 
         cpu->sys_start(sig_sys_start);
         cpu->sim_done(sig_sim_done);
         
         cpu->cfg_minimize_mode(sig_cfg_min_mode);
-        cpu->cfg_bound_low(sig_cfg_low); cpu->cfg_bound_high(sig_cfg_high);
-        cpu->cfg_dims(sig_cfg_dims); cpu->cfg_func(sig_cfg_func);
-        cpu->cfg_pop_size(sig_cfg_pop); cpu->cfg_max_iter(sig_cfg_iter);
+        cpu->cfg_bound_low(sig_cfg_low); 
+        cpu->cfg_bound_high(sig_cfg_high);
+        cpu->cfg_dims(sig_cfg_dims); 
+        cpu->cfg_func(sig_cfg_func);
+        cpu->cfg_pop_size(sig_cfg_pop); 
+        cpu->cfg_max_iter(sig_cfg_iter);
         cpu->cfg_target_err(sig_cfg_target);
 
         cpu->hw_dims(sig_hw_dims);
@@ -120,6 +121,8 @@ SC_MODULE(Top) {
         cpu->monitor_best_cost(sig_mon_cost); 
         cpu->monitor_iter_done(sig_mon_done);
 
+        // Stage 1: Distance
+        s1_dist->rst(sig_master_rst);
         s1_dist->clk(clk); 
         s1_dist->in_valid(v01);   s1_dist->out_ready(r01);
         s1_dist->out_valid(v12);  s1_dist->in_ready(r12);
@@ -132,6 +135,8 @@ SC_MODULE(Top) {
         }
         s1_dist->out_dist(sig_dist_12);
 
+        // Stage 2: Heat
+        s2_heat->rst(sig_master_rst);
         s2_heat->clk(clk); 
         s2_heat->in_valid(v12);   s2_heat->out_ready(r12);
         s2_heat->out_valid(v23);  s2_heat->in_ready(r23);
@@ -144,6 +149,8 @@ SC_MODULE(Top) {
             s2_heat->pass_bst[i](sig_bst_23[i]);
         }
 
+        // Stage 3: Update Wrapper
+        s3_update->rst(sig_master_rst);
         s3_update->clk(clk); 
         s3_update->in_valid(v23);  s3_update->out_ready(r23);
         s3_update->out_valid(v34); s3_update->in_ready(r34);
@@ -153,7 +160,7 @@ SC_MODULE(Top) {
         s3_update->low(sig_hw_low);   
         s3_update->high(sig_hw_high);
         s3_update->dims(sig_hw_dims); 
-        s3_update->func_type(sig_hw_func);
+        s3_update->func_type(sig_hw_func); // Connect to wrapper's func_type port
         
         for(int i=0; i<MAX_DIMENSIONS; i++) {
             s3_update->in_cur[i](sig_pos_23[i]);
@@ -161,10 +168,13 @@ SC_MODULE(Top) {
             s3_update->out_pos[i](sig_pos_34[i]);
         }
 
+        // Stage 4: Fitness
+        s4_fitness->rst(sig_master_rst);
         s4_fitness->clk(clk); 
         s4_fitness->in_valid(v34);  s4_fitness->out_ready(r34);
         s4_fitness->out_valid(v40); s4_fitness->in_ready(r40);
-        s4_fitness->dims(sig_hw_dims); s4_fitness->f_type(sig_hw_func);
+        s4_fitness->dims(sig_hw_dims); 
+        s4_fitness->f_type(sig_hw_func);
         for(int i=0; i<MAX_DIMENSIONS; i++) {
             s4_fitness->in_pos[i](sig_pos_34[i]);
             s4_fitness->pass_pos[i](sig_pos_40[i]);
