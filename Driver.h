@@ -56,23 +56,23 @@ SC_MODULE(Driver) {
         // ============================================================
         // TEST 2: High Dimensionality (Sphere 20D)
         // ============================================================
-        std::cout << "\n========================================" << std::endl;
-        std::cout << "[Driver] TEST 2: Sphere 20D (High Dimensions)" << std::endl;
-        std::cout << "   Dims: 20 | Pop: 40 | Bounds: [-50, 50]" << std::endl;
-        cfg_minimize_mode.write(true);
-        cfg_bound_low.write(-50.0); cfg_bound_high.write(50.0);
-        cfg_dims.write(20); 
-        cfg_func.write(FUNC_SPHERE); 
-        cfg_pop_size.write(40); 
-        cfg_max_iter.write(15000); 
-        cfg_target.write(1.0e-50); 
+        // std::cout << "\n========================================" << std::endl;
+        // std::cout << "[Driver] TEST 2: Sphere 20D (High Dimensions)" << std::endl;
+        // std::cout << "   Dims: 20 | Pop: 40 | Bounds: [-50, 50]" << std::endl;
+        // cfg_minimize_mode.write(true);
+        // cfg_bound_low.write(-50.0); cfg_bound_high.write(50.0);
+        // cfg_dims.write(20); 
+        // cfg_func.write(FUNC_SPHERE); 
+        // cfg_pop_size.write(40); 
+        // cfg_max_iter.write(15000); 
+        // cfg_target.write(1.0e-50); 
         
-        sys_start.write(true);
-        do { wait(); } while(!done.read());
-        sys_start.write(false);
-        std::cout << "[Driver] Test 2 Finished." << std::endl;
+        // sys_start.write(true);
+        // do { wait(); } while(!done.read());
+        // sys_start.write(false);
+        // std::cout << "[Driver] Test 2 Finished." << std::endl;
 
-        perform_reset();
+        // perform_reset();
 
         // ============================================================
         // TEST 3: The Classic Valley (Rosenbrock 2D)
@@ -198,7 +198,7 @@ SC_MODULE(Driver) {
         // ============================================================
         // TEST 6: Low Resources (Sphere 5D, Small Pop)
         // ============================================================
-        /*std::cout << "\n========================================" << std::endl;
+        std::cout << "\n========================================" << std::endl;
         std::cout << "[Driver] TEST 6: Sphere 5D (Low Resources)" << std::endl;
         std::cout << "   Dims: 5 | Pop: 5 | Bounds: [-100, 100]" << std::endl;
         cfg_minimize_mode.write(true);
@@ -212,7 +212,36 @@ SC_MODULE(Driver) {
         sys_start.write(true);
         do { wait(); } while(!done.read());
         sys_start.write(false);
-        std::cout << "[Driver] Test 6 Finished." << std::endl;*/
+        std::cout << "[Driver] Test 6 Finished." << std::endl;
+        perform_reset();
+
+
+        // ============================================================
+        // TEST 11: Rosenbrock 5D (Small Population Test)
+        // ============================================================
+        
+        /*std::cout << "\n========================================" << std::endl;
+        std::cout << "[Driver] TEST 11: Rosenbrock Small Pop (5D / 20Pop)" << std::endl;
+        std::cout << "   Dims: 5 | Pop: 20 | Bounds: [-5, 5] | Iter: 5000" << std::endl;
+        
+        cfg_minimize_mode.write(true); 
+        cfg_func.write(FUNC_ROSENBROCK);
+        
+        cfg_dims.write(5); 
+        cfg_pop_size.write(20);
+        
+        cfg_bound_low.write(-5.0); 
+        cfg_bound_high.write(5.0);
+        
+        cfg_max_iter.write(1000); 
+        cfg_target.write(1.0e-5);
+        
+        sys_start.write(true);
+        do { wait(); } while(!done.read());
+        sys_start.write(false);
+        
+        std::cout << "[Driver] Test 11 Finished." << std::endl;
+        perform_reset();*/
 
         std::cout << "\n[Driver] >>> ALL TESTS COMPLETED SUCCESSFULLY <<<" << std::endl;
         sc_stop();

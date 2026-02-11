@@ -34,22 +34,17 @@ void Update_Unit::process() {
                     
                     double dx = xb - xc; double dy = yb - yc;
                     double dist = std::sqrt(dx*dx + dy*dy);
-                    
-                    // We still use atan2 for the angle (Atan LUTs are harder to implement)
                     double tc = std::atan2(yc, xc); 
                     double tb = std::atan2(yb, xb);
                     
                     double t_new = tc + Q * (tb - tc) + SPIRAL_PARAM_B;
                     double r_k = (dist * scale); 
 
-                    // --- LUT LOOKUP LOGIC ---
                     int sin_idx = get_trig_index(t_new);
-                    // Cosine is Sine shifted by 90 degrees (1/4 of the LUT size)
                     int cos_idx = (sin_idx + (TRIG_LUT_SIZE / 4)) % TRIG_LUT_SIZE;
 
-                    double sx = r_k * SIN_LUT[cos_idx]; // Cosine value
-                    double sy = r_k * SIN_LUT[sin_idx]; // Sine value
-                    // ------------------------
+                    double sx = r_k * SIN_LUT[cos_idx]; 
+                    double sy = r_k * SIN_LUT[sin_idx]; 
 
                     double nx = xb - sx + mutation_term; 
                     double ny = yb - sy + mutation_term; 
@@ -59,7 +54,6 @@ void Update_Unit::process() {
                     i += 2;
                 } 
                 else {
-                    // Single dimension fallback (no spiral, just linear)
                     double xc = in_cur[i].read();
                     double xb = in_bst[i].read();
                     double nx = xc + Q * (xb - xc) + mutation_term;
