@@ -77,7 +77,7 @@ SC_MODULE(Driver) {
         // ============================================================
         // TEST 3: The Classic Valley (Rosenbrock 2D)
         // ============================================================
-        /*std::cout << "\n========================================" << std::endl;
+        std::cout << "\n========================================" << std::endl;
         std::cout << "[Driver] TEST 3: Rosenbrock 2D (Classic Valley)" << std::endl;
         std::cout << "   Dims: 2 | Pop: 20 | Bounds: [-10, 10]" << std::endl;
         
@@ -93,7 +93,7 @@ SC_MODULE(Driver) {
         sys_start.write(false);
         std::cout << "[Driver] Test 3 Finished." << std::endl;
 
-        perform_reset();*/
+        perform_reset();
 
         // ============================================================
         // TEST 4: Rosenbrock 10D (Optimization Mode)
