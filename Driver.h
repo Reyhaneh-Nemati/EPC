@@ -56,7 +56,7 @@ SC_MODULE(Driver) {
         // ============================================================
         // TEST 2: High Dimensionality (Sphere 20D)
         // ============================================================
-        /*std::cout << "\n========================================" << std::endl;
+        std::cout << "\n========================================" << std::endl;
         std::cout << "[Driver] TEST 2: Sphere 20D (High Dimensions)" << std::endl;
         std::cout << "   Dims: 20 | Pop: 40 | Bounds: [-50, 50]" << std::endl;
         cfg_minimize_mode.write(true);
@@ -72,12 +72,12 @@ SC_MODULE(Driver) {
         sys_start.write(false);
         std::cout << "[Driver] Test 2 Finished." << std::endl;
 
-        perform_reset();*/
+        perform_reset();
 
         // ============================================================
         // TEST 3: The Classic Valley (Rosenbrock 2D)
         // ============================================================
-        std::cout << "\n========================================" << std::endl;
+        /*std::cout << "\n========================================" << std::endl;
         std::cout << "[Driver] TEST 3: Rosenbrock 2D (Classic Valley)" << std::endl;
         std::cout << "   Dims: 2 | Pop: 20 | Bounds: [-10, 10]" << std::endl;
         
@@ -93,7 +93,7 @@ SC_MODULE(Driver) {
         sys_start.write(false);
         std::cout << "[Driver] Test 3 Finished." << std::endl;
 
-        perform_reset();
+        perform_reset();*/
 
         // ============================================================
         // TEST 4: Rosenbrock 10D (Optimization Mode)
@@ -147,7 +147,7 @@ SC_MODULE(Driver) {
         // TEST 10: Rosenbrock MAXIMIZATION (Climbing the Walls)
         // ============================================================
         
-        std::cout << "\n========================================" << std::endl;
+        /*std::cout << "\n========================================" << std::endl;
         std::cout << "[Driver] TEST 10: Rosenbrock MAXIMIZATION" << std::endl;
         std::cout << "   Dims: 5 | Pop: 50 | Bounds: [-5, 5] | Iter: 1000" << std::endl;
         
@@ -168,7 +168,7 @@ SC_MODULE(Driver) {
         do { wait(); } while(!done.read());
         sys_start.write(false);
         std::cout << "[Driver] Test 10 Finished." << std::endl;
-        perform_reset();
+        perform_reset();*/
         // ============================================================
         // TEST 8: Sphere MAXIMIZATION (Heavy Load)
         // ============================================================

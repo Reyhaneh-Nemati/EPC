@@ -74,7 +74,7 @@ void CPU::main_control() {
                 std::cout << "[CPU] Goal Reached! Iter: " << iter << " Cost: " << global_best.cost << std::endl;
                 break;
             }
-            if(f_type == FUNC_ROSENBROCK){
+            if(f_type == FUNC_SPHERE){
                 current_mu *= 0.989; 
                 current_mut *= 0.989; 
             }
