@@ -4,7 +4,7 @@
 #include <systemc.h>
 
 const int MAX_DIMENSIONS = 100;
-const int MAX_POPULATION = 50;
+const int MAX_POPULATION = 200;
 const int NUM_UPDATE_UNITS = 4; 
 
 const double SPIRAL_PARAM_A = 1.0;
